@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bjan0165.github.io/portal-ssl-9you-com/sitemap.xml

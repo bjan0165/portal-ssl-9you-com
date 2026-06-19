@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>九游 – 稳定入口与使用说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #2c2f33;
+            line-height: 1.6;
+            padding: 0 24px;
+        }
+
+        .page-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 40px 0 60px;
+        }
+
+        /* hero 区域 */
+        .hero {
+            background: #ffffff;
+            padding: 52px 40px 48px;
+            border-radius: 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eaecef;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #1f2226;
+            margin-bottom: 14px;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #5e636a;
+            max-width: 680px;
+            margin: 0 auto 20px;
+            background: #f8f9fb;
+            padding: 12px 24px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 1px solid #e2e6ea;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #43484e;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero a {
+            color: #1f5b9c;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px dashed #a0b8d4;
+            transition: border-color 0.2s;
+        }
+
+        .hero a:hover {
+            border-bottom: 1px solid #1f5b9c;
+        }
+
+        /* 卡片通用 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 36px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 30px 32px;
+            border: 1px solid #e6e9ed;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1b1e22;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eef1f4;
+        }
+
+        .card p, .card li {
+            color: #3b4046;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            list-style: none;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #6b7b8f;
+            font-weight: bold;
+        }
+
+        /* 说明区 (一整行) */
+        .explain-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 36px 36px;
+            border: 1px solid #e2e6ea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            margin-bottom: 36px;
+        }
+
+        .explain-card h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #1b1e22;
+        }
+
+        .explain-card p {
+            color: #3b4046;
+            margin-bottom: 14px;
+        }
+
+        .explain-card strong {
+            color: #1f2a3a;
+        }
+
+        .explain-card a {
+            color: #1f5b9c;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid #ccdbe9;
+        }
+
+        .explain-card a:hover {
+            border-bottom-color: #1f5b9c;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 30px 24px;
+            border: 1px solid #e2e6ea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            margin-bottom: 36px;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: #1b1e22;
+        }
+
+        .faq-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f3;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #23272c;
+        }
+
+        .faq-a {
+            color: #545a62;
+            font-size: 0.92rem;
+        }
+
+        .faq-a a {
+            color: #1f5b9c;
+            border-bottom: 1px solid #d0ddee;
+            text-decoration: none;
+        }
+
+        .faq-a a:hover {
+            border-bottom-color: #1f5b9c;
+        }
+
+        /* 底部链接 */
+        .bottom-links {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 18px 30px 22px;
+            border: 1px solid #e2e6ea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px 20px;
+        }
+
+        .bottom-links .link-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            font-size: 0.95rem;
+        }
+
+        .bottom-links a {
+            color: #3b4a5a;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        .bottom-links a:hover {
+            border-bottom: 1px solid #7f8c9e;
+        }
+
+        .bottom-links .note {
+            color: #6f7882;
+            font-size: 0.85rem;
+        }
+
+        .bottom-links .strong-link a {
+            color: #1f5b9c;
+            font-weight: 500;
+            border-bottom: 1px solid #bccfdf;
+        }
+
+        .bottom-links .strong-link a:hover {
+            border-bottom-color: #1f5b9c;
+        }
+
+        /* 响应 */
+        @media (max-width: 700px) {
+            body { padding: 0 16px; }
+
+            .hero { padding: 36px 20px 32px; }
+            .hero h1 { font-size: 2rem; }
+            .hero .sub { font-size: 1rem; }
+
+            .card-grid { grid-template-columns: 1fr; gap: 18px; }
+            .card, .explain-card, .faq-summary, .bottom-links { padding: 24px 20px; }
+
+            .bottom-links { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 450px) {
+            .hero h1 { font-size: 1.6rem; }
+        }
+
+        /* 小细节 */
+        .tag {
+            display: inline-block;
+            background: #edf2f9;
+            padding: 2px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #2b4770;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- hero 区 -->
+    <section class="hero">
+        <h1>九游 · 稳定入口</h1>
+        <div class="sub">日常使用 · 页面说明</div>
+        <p>
+            对不少朋友来说，找到一个长期稳定、信息清晰的页面，比想象中更重要。<br>
+            <a href="https://portal-ssl-9you.com">九游</a> 正是这样一个地方：
+            没有多余跳转，结构直接，适合需要固定起点的人。
+        </p>
+    </section>
+
+    <!-- 优势区 (两卡片) -->
+    <div class="card-grid">
+        <div class="card">
+            <h2>▎入口干净</h2>
+            <p>从浏览器书签或直接输入地址，就能进入同一个页面。我们尽量让界面保持简单，减少干扰。<br>不需要反复适应新版面，每次看到的都是你熟悉的布局。</p>
+            <ul>
+                <li>一致的结构，不随意改动模块位置</li>
+                <li>加载速度稳定，没有额外重定向</li>
+                <li>适合长期固定访问</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>▎说明清晰</h2>
+            <p>每个区域都有明确的标题和内容提示，不会让你猜按钮的含义。页面本身也是一份说明文档——</p>
+            <ul>
+                <li>FAQ 摘要覆盖最常见问题</li>
+                <li>卡片之间逻辑独立，找信息更快</li>
+                <li>链接语义明确，不诱导点击</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 说明区 (一整行) -->
+    <section class="explain-card">
+        <h2>从稳定入口到日常使用</h2>
+        <p>
+            <strong>为什么需要固定的页面？</strong> 很多时候我们只是想去一个地方，却要经过层层菜单。 
+            <a href="https://portal-ssl-9you.com">九游</a> 的定位就是：给你一个直达的、可依赖的地址。
+            无论是记在笔记本里、分享给朋友，还是设为浏览器主页，都不必担心链接失效或内容面目全非。
+        </p>
+        <p>
+            页面采用浅灰色背景搭配柔和卡片，让视觉更轻松。每一个分区都保留了呼吸感，信息密度刚刚好。
+            如果你习惯先看 FAQ 再决定下一步，摘要区里已经整理了几条最常见的问题。
+        </p>
+        <p>
+            <span class="tag">简洁</span>
+            <span class="tag">稳定</span>
+            <span class="tag">低负担</span>
+        </p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <h2>FAQ 摘要 · 常见疑问</h2>
+        <div class="faq-item">
+            <div class="faq-q">Q：这个页面和原本的网站有什么关系？</div>
+            <div class="faq-a">A：这里是入口说明页，核心服务仍通过 <a href="https://portal-ssl-9you.com">九游</a> 提供。本页帮助你更快了解它的结构。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Q：页面会经常改版吗？</div>
+            <div class="faq-a">A：布局和主要功能会保持稳定，日常仅做内容微调。大的变化前会在这里提前说明。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Q：我找不到某个功能入口怎么办？</div>
+            <div class="faq-a">A：建议先从优势区卡片或说明区找线索，如果仍然不清楚，可以回到首页 <a href="https://portal-ssl-9you.com">九游</a> 重新浏览。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Q：链接安全吗？</div>
+            <div class="faq-a">A：本页所有链接均指向 https 协议地址，使用标准加密连接。日常使用时留意浏览器地址栏的小锁标志即可。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <footer class="bottom-links">
+        <div class="link-group">
+            <a href="https://portal-ssl-9you.com">九游</a>
+            <a href="#">页面说明</a>
+            <a href="#">使用建议</a>
+        </div>
+        <div class="strong-link">
+            <a href="https://portal-ssl-9you.com">九游</a>
+        </div>
+        <div class="note">
+            © 非官方介绍 · 仅供说明参考
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>
